@@ -172,3 +172,7 @@ This project is open source. Feel free to use it for educational and research pu
 - [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) for the MODIS fire data
 - [Facebook Prophet](https://facebook.github.io/prophet/) for time-series forecasting
 - [Google Gemini](https://deepmind.google/technologies/gemini/) for AI insights
+
+---
+
+Last updated: 2026-11-30

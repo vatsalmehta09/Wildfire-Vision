@@ -1,0 +1,48 @@
+name: Update README Date
+
+on:
+  schedule:
+    # 03:00 UTC = 08:30 IST (Asia/Kolkata) daily
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Check and update README date
+        id: update_readme
+        run: |
+          TODAY=$(TZ='Asia/Kolkata' date +'%Y-%m-%d')
+          echo "Target date (Asia/Kolkata): $TODAY"
+
+          if grep -q "Last updated: $TODAY" README.md; then
+            echo "README date is already up-to-date ($TODAY). Skipping commit."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            if grep -E -q "Last updated: [0-9]{4}-[0-9]{2}-[0-9]{2}" README.md; then
+              sed -E -i "s/Last updated: [0-9]{4}-[0-9]{2}-[0-9]{2}/Last updated: $TODAY/" README.md
+            elif grep -q "Last updated:" README.md; then
+              sed -i "s/Last updated:.*/Last updated: $TODAY/" README.md
+            else
+              printf "\n---\n\nLast updated: %s\n" "$TODAY" >> README.md
+            fi
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push changes
+        if: steps.update_readme.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: update README date to $(TZ='Asia/Kolkata' date +'%Y-%m-%d') [skip ci]"
+          git push origin master

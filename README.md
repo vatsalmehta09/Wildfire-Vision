@@ -18,21 +18,13 @@ This is a **monorepo** containing both the frontend and backend:
 ### User Interface Highlights
 
 #### Interactive Forecasting & Real-Time Maps
-<div align="center">
-  <img src="assets/hotspots-prediction-map.png" alt="Hotspots Prediction Map" width="48%">
-  <img src="assets/forecast-bounds.png" alt="Forecast Bounds" width="48%">
-</div>
+![Forecasting & Real-Time Maps](./assets/forecasting-animation.gif)
 
 #### Historical Analysis & Trends
-<div align="center">
-  <img src="assets/historical-intense-map.png" alt="Historical Intense Fires Map" width="48%">
-  <img src="assets/historical-monthly-bar.png" alt="Historical Monthly FRP" width="48%">
-</div>
+![Historical Analysis & Trends](./assets/historical-animation.gif)
 
 #### AI-Powered Insights
-<div align="center">
-  <img src="assets/ai-insights.png" alt="AI Insights Dashboard" width="80%">
-</div>
+![AI-Powered Insights](./assets/insights-animation.gif)
 
 ---
 
@@ -67,8 +59,6 @@ wildfire-vision/
 - A [Google Gemini API Key](https://aistudio.google.com/app/apikey)
 
 ---
-
-### ⚙️ Backend Setup
 
 ### ⚙️ Backend Setup
 

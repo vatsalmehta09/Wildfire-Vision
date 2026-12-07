@@ -41,8 +41,8 @@ jobs:
       - name: Commit and push changes
         if: steps.update_readme.outputs.has_changes == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "vatsalmehta09"
+          git config user.email "165072599+vatsalmehta09@users.noreply.github.com"
           git add README.md
           git commit -m "docs: update README date to $(TZ='Asia/Kolkata' date +'%Y-%m-%d') [skip ci]"
           git push origin master
